@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shunmei Dong - Homepage</title>
+  <meta name="claude:search" content="A personal academic homepage for a robotics PhD student. A sticky top bar links to About, News, Publications and Education sections; a left sidebar shows photo, affiliation and links. Clean white single-page layout in the style of common GitHub Pages academic homepages.">
+
+  <meta name="description" content="Shunmei Dong, Ph.D. student at Sapienza University of Rome.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --text: #222;
+      --muted: #666;
+      --link: #1a5fb4;
+      --line: #e5e5e5;
+      --bg-soft: #f7f8fa;
+      --accent: #b35900;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: #fff;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* top nav */
+    .masthead {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1180px; margin: 0 auto; padding: 14px 24px;
+      display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center;
+    }
+    .nav a { color: var(--muted); font-size: 15px; }
+    .nav a:hover { color: var(--text); text-decoration: none; }
+    .nav .brand { color: var(--text); font-weight: 700; margin-right: auto; }
+
+    /* layout */
+    main {
+      max-width: 1180px; margin: 0 auto; padding: 36px 24px 80px;
+      display: grid; grid-template-columns: 260px 1fr; gap: 48px;
+    }
+    .sidebar { position: sticky; top: 90px; align-self: start; }
+    .avatar {
+      width: 170px; height: 170px; border-radius: 50%;
+      object-fit: cover; display: block; margin-bottom: 16px;
+      background: #dfe6ee;
+    }
+    .avatar-ph {
+      width: 170px; height: 170px; border-radius: 50%;
+      background: #dfe6ee; color: #5b6b7d;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px; font-weight: 600; margin-bottom: 16px;
+    }
+    .sidebar h1 { font-size: 24px; margin: 0 0 4px; }
+    .sidebar .role { margin: 0; color: var(--muted); }
+    .sidebar .aff { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+    .links { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+    .links li { margin: 6px 0; overflow-wrap: anywhere; }
+    .links i { width: 20px; color: var(--muted); }
+
+    /* sections */
+    .section { margin-bottom: 44px; }
+    .section h2 {
+      font-size: 22px; margin: 0 0 16px; padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section p { margin: 0 0 12px; }
+    .highlight { color: var(--accent); }
+    .todo { background: #fff3cd; padding: 0 4px; border-radius: 3px; }
+
+    /* news */
+    .news { list-style: none; padding: 0; margin: 0; }
+    .news li { margin: 0 0 8px; }
+    .news .date { font-weight: 600; margin-right: 6px; }
+
+    /* publications */
+    .note { color: var(--muted); font-size: 14px; }
+    .paper {
+      display: grid; grid-template-columns: 220px 1fr; gap: 20px;
+      padding: 16px; margin-bottom: 18px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--bg-soft);
+    }
+    .paper-img {
+      width: 220px; height: 130px; border-radius: 6px;
+      background: #dde3ea; color: #7a8796;
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+      overflow: hidden;
+    }
+    .paper-img img { width: 100%; height: 100%; object-fit: contain; }
+    .paper-img.dark { background: #000; }
+    .paper-img.light { background: #fff; border: 1px solid var(--line); }
+    .paper h3 { font-size: 17px; margin: 0 0 6px; line-height: 1.4; }
+    .paper p { margin: 0 0 6px; font-size: 15px; }
+    .venue { font-style: italic; font-weight: 600; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600; font-style: normal;
+      padding: 1px 8px; margin-left: 6px; border-radius: 10px;
+      background: #e6f0fb; color: var(--link);
+    }
+    .plinks a { margin-right: 4px; }
+
+    /* education */
+    .edu { list-style: none; padding: 0; margin: 0; }
+    .edu li { margin: 0 0 14px; padding-left: 14px; border-left: 3px solid var(--line); }
+    .edu .years { color: var(--muted); font-size: 14px; }
+    .edu .school { font-weight: 600; }
+    .edu .detail { color: var(--muted); font-size: 15px; }
+
+    footer { color: #999; font-size: 13px; text-align: center; padding: 20px; }
+
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; gap: 24px; }
+      .sidebar { position: static; text-align: center; }
+      .avatar, .avatar-ph { margin: 0 auto 16px; }
+      .links { display: inline-block; text-align: left; }
+      .paper { grid-template-columns: 1fr; }
+      .paper-img { width: 100%; height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <nav class="nav">
+      <a class="brand" href="#about">Shunmei Dong</a>
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#honors">Honors</a>
+    </nav>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <!-- 换成照片：把照片放到 images/avatar.jpg，然后用下面这一行替换 avatar-ph
+      <img class="avatar" src="images/avatar.jpg" alt="Shunmei Dong"> -->
+      <img class="avatar" src="images/avatar.jpg" alt="Shunmei Dong">
+      <h1>Shunmei Dong</h1>
+      <p class="role">Ph.D. Student</p>
+      <p class="aff">DIAG, Sapienza University of Rome</p>
+      <ul class="links">
+        <li><i class="fa-solid fa-location-dot"></i> Rome, Italy</li>
+        <li><i class="fa-solid fa-envelope"></i> <a href="mailto:shunmei.dong@uniroma1.it">shunmei.dong@uniroma1.it</a></li>
+        <li><a href="https://github.com/ShunmeiDong"><i class="fa-brands fa-github"></i> GitHub</a></li>
+        <li><a href="#"><i class="fa-solid fa-graduation-cap"></i> Google Scholar</a></li>
+      </ul>
+    </aside>
+
+    <article>
+      <section id="about" class="section">
+        <p>I am a Ph.D. student in the National PhD in Artificial Intelligence, at the
+          <a href="https://www.diag.uniroma1.it/">Department of Computer, Control and Management Engineering (DIAG)</a>,
+          Sapienza University of Rome. I work in the <a href="https://www.rvp-group.net">RVP group</a>.
+          My advisor is Prof. <a href="https://sites.google.com/dis.uniroma1.it/grisetti/home">Giorgio Grisetti</a>,
+          and I am co-advised by Dr. <a href="https://digiamm.github.io">Luca Di Giammarino</a>.</p>
+        <p>My research focuses on robot learning, including world models, visual navigation and imitation learning.
+          Before my Ph.D., I received my M.Sc. and B.Eng. degrees from Beijing Institute of Technology, where I worked on computer vision and image processing.</p>
+      </section>
+
+      <section id="news" class="section">
+        <h2>🔥 News</h2>
+        <ul class="news">
+          <li>Nothing big has happened yet. Stay tuned!</li>
+        </ul>
+      </section>
+
+      <section id="publications" class="section">
+        <h2>📝 Publications</h2>
+        <p class="note">*: Corresponding author.</p>
+        <div class="paper">
+          <div class="paper-img" style="background:#e4f1d5"><img src="images/star-map-id.jpg" alt="Overview of the reverse attitude statistics method"></div>
+          <div>
+            <h3>Reverse Attitude Statistics Based Star Map Identification Method</h3>
+            <p><strong>Shunmei Dong</strong>, Qinglong Wang, Haiqing Wang, Qianqian Wang*</p>
+            <p class="venue">IEEE Sensors Journal, 2025</p>
+            <p class="plinks"><a href="https://doi.org/10.1109/JSEN.2024.3520559">Paper</a> / <a href="https://arxiv.org/abs/2410.23758">arXiv</a></p>
+          </div>
+        </div>
+
+        <div class="paper">
+          <div class="paper-img light"><img src="images/nir-star-id.jpg" alt="Spectral distribution and response curve"></div>
+          <div>
+            <h3>All-sky Near-infrared Star Identification</h3>
+            <p><strong>Shunmei Dong</strong>, Qinglong Wang, Haiqing Wang, Qianqian Wang*</p>
+            <p class="venue">IEEE Sensors Conference, 2024</p>
+            <p class="plinks"><a href="https://doi.org/10.1109/SENSORS60989.2024.10784868">Paper</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" class="section">
+        <h2>🎓 Education</h2>
+        <ul class="edu">
+          <li>
+            <div class="years">2025.10 – Present</div>
+            <div class="school">Ph.D. in Artificial Intelligence, Sapienza University of Rome, Italy</div>
+            <div class="detail">National PhD in Artificial Intelligence. Advisor: Prof. Giorgio Grisetti. Co-advisor: Dr. Luca Di Giammarino.</div>
+          </li>
+          <li>
+            <div class="years">2022.09 – 2025.06</div>
+            <div class="school">M.Eng. in Optoelectronic Information Engineering, Beijing Institute of Technology, China</div>
+            <div class="detail">Advisor: Prof. Qianqian Wang. Research: computer vision and image processing.</div>
+          </li>
+          <li>
+            <div class="years">2018.09 – 2022.06</div>
+            <div class="school">B.Eng. in Optoelectronic Information Science and Engineering, Beijing Institute of Technology, China</div>
+          </li>
+        </ul>
+      </section>
+      <section id="honors" class="section">
+        <h2>🏆 Honors and Awards</h2>
+        <ul class="news">
+          <li><span class="date">2025</span> Outstanding Master's Thesis Award, Beijing Institute of Technology</li>
+          <li><span class="date">2023</span> Peng Shilu Scholarship (Special Prize), Beijing Institute of Technology</li>
+          <li><span class="date">2023</span> National Second Prize, "Challenge Cup" National College Students' Science and Technology Competition</li>
+          <li><span class="date">2020</span> National First Prize, Formula Student Autonomous China (FSAC)</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer>© 2026 Shunmei Dong</footer>
+</body>
+</html>
